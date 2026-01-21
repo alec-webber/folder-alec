@@ -1,0 +1,369 @@
+import React, { useState } from 'react';
+import { Moon, Sun, Menu, X, ExternalLink, Mail, Calendar, Linkedin, ChevronRight, Award, Users, TrendingUp, Clock, Zap } from 'lucide-react';
+
+// This is a PREVIEW of your portfolio homepage
+// The full codebase will be delivered separately with all pages, routing, and content management
+
+const PortfolioPreview = () => {
+  const [darkMode, setDarkMode] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const toggleDarkMode = () => setDarkMode(!darkMode);
+
+  const proofPoints = [
+    { icon: TrendingUp, label: '$2.5M ARR', detail: 'First year, 0-1 product' },
+    { icon: Users, label: '750K employees', detail: 'Mobile-first solution scaled' },
+    { icon: Zap, label: '5M engagements', detail: 'From 10K in 12 months' },
+    { icon: Award, label: '73% increase', detail: 'Job application completion' },
+    { icon: Clock, label: '10+ hours saved', detail: 'Weekly per manager via AI' },
+  ];
+
+  const featuredProjects = [
+    {
+      title: '0-1 Frontline Employee Engagement Platform',
+      company: 'Paradox (Workday)',
+      problem: 'Frontline workers lacked mobile-first tools for engagement and operational efficiency',
+      impact: '$2.5M ARR, 750K employees served',
+      role: 'Senior PM, Team Lead',
+      timeframe: '2023-2024',
+      tags: ['0-1 Product', 'B2B SaaS', 'Mobile-First']
+    },
+    {
+      title: 'Conversational AI for Job Applications',
+      company: 'Paradox (Workday)',
+      problem: 'High drop-off rates in job application flows',
+      impact: '73% increase in completion rate',
+      role: 'Product Manager',
+      timeframe: '2021-2023',
+      tags: ['AI/ML', 'Conversion Optimization', 'Platform']
+    },
+    {
+      title: 'Platform Re-architecture: Roles & Permissions',
+      company: 'Paradox (Workday)',
+      problem: 'Technical debt in user management causing implementation delays',
+      impact: '$650K engineering savings, 40% faster implementations',
+      role: 'Product Manager',
+      timeframe: '2021-2023',
+      tags: ['Platform', 'Technical Debt', 'Scale']
+    }
+  ];
+
+  const experience = [
+    {
+      role: 'Senior Product Manager - Employee Experience',
+      company: 'Paradox (Workday)',
+      period: 'Aug 2023 - Present',
+      location: 'Chicago, IL',
+      highlights: [
+        'Owned 0-1 development of employee engagement product ($2.5M ARR)',
+        'Managed 16-member agile team across PM, design, and engineering',
+        'Scaled mobile solution to 750K frontline employees',
+        'Built AI-powered feedback tool saving 10+ hours/week per manager'
+      ]
+    },
+    {
+      role: 'Product Manager - Platform',
+      company: 'Paradox (Workday)',
+      period: 'Jul 2021 - Aug 2023',
+      location: 'Scottsdale, AZ',
+      highlights: [
+        'Shipped conversational AI feature (73% completion rate increase)',
+        'Led platform re-architecture saving $650K in engineering resources',
+        'Reduced implementation time 40% across 3 departments'
+      ]
+    },
+    {
+      role: 'Associate Product Manager - Hiring Events',
+      company: 'Paradox (Workday)',
+      period: 'Feb 2020 - Jul 2021',
+      location: 'Scottsdale, AZ',
+      highlights: [
+        'Managed product engaging 9M candidates annually',
+        'Increased hiring event sign-up completion 110%',
+        'Led 3 major product releases on time via cross-functional collaboration'
+      ]
+    }
+  ];
+
+  const skills = {
+    'Product Strategy': ['Roadmapping', 'OKRs', '0-1 Development', 'Product-Market Fit', 'Go-to-Market'],
+    'Technical': ['SQL', 'HTML/CSS', 'API Integrations', 'Agile/Scrum', 'Jira', 'Figma'],
+    'AI/ML': ['Generative AI', 'LLMs', 'ML Product Strategy', 'Prompt Engineering'],
+    'Analytics': ['A/B Testing', 'Pendo', 'Amazon QuickSight', 'User Research', 'Data-Driven Decisions']
+  };
+
+  return (
+    <div className={`min-h-screen transition-colors duration-300 ${darkMode ? 'bg-gray-900 text-gray-100' : 'bg-white text-gray-900'}`}>
+      {/* Navigation */}
+      <nav className={`sticky top-0 z-50 border-b transition-colors ${darkMode ? 'bg-gray-900/95 border-gray-800' : 'bg-white/95 border-gray-200'} backdrop-blur-sm`}>
+        <div className="max-w-6xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="font-bold text-xl">Alec Webber</div>
+            
+            {/* Desktop Nav */}
+            <div className="hidden md:flex items-center gap-8">
+              <a href="#projects" className="hover:opacity-70 transition-opacity">Projects</a>
+              <a href="#experience" className="hover:opacity-70 transition-opacity">Experience</a>
+              <a href="#about" className="hover:opacity-70 transition-opacity">About</a>
+              <a href="#contact" className="hover:opacity-70 transition-opacity">Contact</a>
+              <button
+                onClick={toggleDarkMode}
+                className={`p-2 rounded-lg transition-colors ${darkMode ? 'bg-gray-800 hover:bg-gray-700' : 'bg-gray-100 hover:bg-gray-200'}`}
+                aria-label="Toggle dark mode"
+              >
+                {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+              </button>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <div className="md:hidden flex items-center gap-4">
+              <button onClick={toggleDarkMode} className="p-2" aria-label="Toggle dark mode">
+                {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+              </button>
+              <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Toggle menu">
+                {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile Menu */}
+          {mobileMenuOpen && (
+            <div className="md:hidden pt-4 pb-2 flex flex-col gap-3">
+              <a href="#projects" className="hover:opacity-70" onClick={() => setMobileMenuOpen(false)}>Projects</a>
+              <a href="#experience" className="hover:opacity-70" onClick={() => setMobileMenuOpen(false)}>Experience</a>
+              <a href="#about" className="hover:opacity-70" onClick={() => setMobileMenuOpen(false)}>About</a>
+              <a href="#contact" className="hover:opacity-70" onClick={() => setMobileMenuOpen(false)}>Contact</a>
+            </div>
+          )}
+        </div>
+      </nav>
+
+      {/* Hero */}
+      <section className="max-w-6xl mx-auto px-6 py-20 md:py-32">
+        <div className="max-w-3xl">
+          <div className={`inline-block px-4 py-1.5 rounded-full text-sm font-medium mb-6 ${darkMode ? 'bg-blue-500/10 text-blue-400' : 'bg-blue-50 text-blue-700'}`}>
+            Senior Product Manager
+          </div>
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+            Building AI-powered products that scale
+          </h1>
+          <p className={`text-xl mb-8 leading-relaxed ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+            I lead 0-1 product development and cross-functional teams to ship high-impact features. Specialized in B2B SaaS, mobile-first experiences, and AI/ML product strategy.
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <a
+              href="#projects"
+              className={`px-6 py-3 rounded-lg font-medium transition-all ${darkMode ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white'}`}
+            >
+              View Projects
+            </a>
+            <a
+              href="#contact"
+              className={`px-6 py-3 rounded-lg font-medium transition-all border ${darkMode ? 'border-gray-700 hover:border-gray-600' : 'border-gray-300 hover:border-gray-400'}`}
+            >
+              Get in Touch
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Proof Bar */}
+      <section className={`border-y ${darkMode ? 'border-gray-800 bg-gray-800/30' : 'border-gray-200 bg-gray-50'}`}>
+        <div className="max-w-6xl mx-auto px-6 py-12">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+            {proofPoints.map((point, idx) => (
+              <div key={idx} className="text-center">
+                <div className={`inline-flex p-3 rounded-lg mb-3 ${darkMode ? 'bg-gray-700' : 'bg-white'}`}>
+                  <point.icon size={24} className={darkMode ? 'text-blue-400' : 'text-blue-600'} />
+                </div>
+                <div className="font-bold text-2xl mb-1">{point.label}</div>
+                <div className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>{point.detail}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Projects */}
+      <section id="projects" className="max-w-6xl mx-auto px-6 py-20">
+        <div className="mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
+          <p className={`text-lg ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+            A selection of product work spanning 0-1 development, AI/ML, and platform scale
+          </p>
+        </div>
+        
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featuredProjects.map((project, idx) => (
+            <div
+              key={idx}
+              className={`p-6 rounded-xl border transition-all hover:shadow-lg cursor-pointer ${
+                darkMode ? 'border-gray-800 bg-gray-800/50 hover:border-gray-700' : 'border-gray-200 bg-white hover:border-gray-300'
+              }`}
+            >
+              <div className="flex flex-wrap gap-2 mb-4">
+                {project.tags.map((tag, i) => (
+                  <span
+                    key={i}
+                    className={`px-2.5 py-1 rounded text-xs font-medium ${
+                      darkMode ? 'bg-gray-700 text-gray-300' : 'bg-gray-100 text-gray-700'
+                    }`}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <h3 className="text-xl font-bold mb-2">{project.title}</h3>
+              <p className={`text-sm mb-4 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+                {project.problem}
+              </p>
+              <div className={`text-sm font-semibold mb-3 ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>
+                {project.impact}
+              </div>
+              <div className={`text-xs ${darkMode ? 'text-gray-500' : 'text-gray-500'}`}>
+                {project.role} • {project.timeframe}
+              </div>
+              <div className="mt-4 flex items-center gap-2 text-sm font-medium">
+                View case study <ChevronRight size={16} />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 text-center">
+          <a
+            href="#"
+            className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all border ${
+              darkMode ? 'border-gray-700 hover:border-gray-600' : 'border-gray-300 hover:border-gray-400'
+            }`}
+          >
+            View All Projects <ChevronRight size={18} />
+          </a>
+        </div>
+      </section>
+
+      {/* Experience Timeline */}
+      <section id="experience" className={`border-y ${darkMode ? 'border-gray-800' : 'border-gray-200'}`}>
+        <div className="max-w-6xl mx-auto px-6 py-20">
+          <h2 className="text-3xl md:text-4xl font-bold mb-12">Experience</h2>
+          
+          <div className="space-y-12">
+            {experience.map((job, idx) => (
+              <div key={idx} className="relative pl-8 border-l-2 border-blue-600">
+                <div className="absolute -left-2 top-0 w-4 h-4 rounded-full bg-blue-600"></div>
+                <div className="mb-2">
+                  <h3 className="text-xl font-bold">{job.role}</h3>
+                  <div className={`flex flex-wrap gap-2 items-center text-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+                    <span className="font-semibold">{job.company}</span>
+                    <span>•</span>
+                    <span>{job.period}</span>
+                    <span>•</span>
+                    <span>{job.location}</span>
+                  </div>
+                </div>
+                <ul className={`space-y-2 ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+                  {job.highlights.map((highlight, i) => (
+                    <li key={i} className="flex gap-2">
+                      <span className="text-blue-600 mt-1.5">•</span>
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Skills */}
+      <section className="max-w-6xl mx-auto px-6 py-20">
+        <h2 className="text-3xl md:text-4xl font-bold mb-12">Skills & Toolbox</h2>
+        
+        <div className="grid md:grid-cols-2 gap-8">
+          {Object.entries(skills).map(([category, items]) => (
+            <div key={category}>
+              <h3 className="text-lg font-bold mb-4">{category}</h3>
+              <div className="flex flex-wrap gap-2">
+                {items.map((skill, idx) => (
+                  <span
+                    key={idx}
+                    className={`px-3 py-1.5 rounded-lg text-sm ${
+                      darkMode ? 'bg-gray-800 text-gray-300' : 'bg-gray-100 text-gray-700'
+                    }`}
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className={`border-t ${darkMode ? 'border-gray-800 bg-gray-800/30' : 'border-gray-200 bg-gray-50'}`}>
+        <div className="max-w-6xl mx-auto px-6 py-20">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">Let's Connect</h2>
+            <p className={`text-lg mb-8 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+              Open to Senior PM roles at AI-focused companies. Let's talk about building impactful products.
+            </p>
+            
+            <div className="flex flex-wrap justify-center gap-4">
+              <a
+                href="mailto:aleccwebber@gmail.com"
+                className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${
+                  darkMode ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white'
+                }`}
+              >
+                <Mail size={18} />
+                Email Me
+              </a>
+              <a
+                href="https://www.linkedin.com/in/alec-webber-89a3a0112/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all border ${
+                  darkMode ? 'border-gray-700 hover:border-gray-600' : 'border-gray-300 hover:border-gray-400'
+                }`}
+              >
+                <Linkedin size={18} />
+                LinkedIn
+              </a>
+              <a
+                href="#"
+                className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all border ${
+                  darkMode ? 'border-gray-700 hover:border-gray-600' : 'border-gray-300 hover:border-gray-400'
+                }`}
+              >
+                <Calendar size={18} />
+                Schedule a Call
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className={`border-t ${darkMode ? 'border-gray-800' : 'border-gray-200'}`}>
+        <div className="max-w-6xl mx-auto px-6 py-8">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+              © 2024 Alec Webber. Built with Next.js & Tailwind CSS.
+            </div>
+            <div className="flex gap-6">
+              <a href="mailto:aleccwebber@gmail.com" className="hover:opacity-70 transition-opacity">
+                <Mail size={20} />
+              </a>
+              <a href="https://www.linkedin.com/in/alec-webber-89a3a0112/" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity">
+                <Linkedin size={20} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default PortfolioPreview;
